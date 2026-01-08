@@ -1,0 +1,364 @@
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+    /* 有清除格式的話就放這裡 全域設定 */
+    font-family: "Noto Sans TC", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    box-sizing: border-box;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+    display: block;
+}
+
+body {
+    line-height: 1;
+}
+
+ol,
+ul {
+    list-style: none;
+}
+
+blockquote,
+q {
+    quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+    content: '';
+    content: none;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+
+/* =======begin======== */
+
+/* 因為有ACR清除語法了 所以這一整段都不用了
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "Noto Sans TC", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: <粗細自己填>;
+    font-style: normal;
+    box-sizing: border-box;
+} */
+
+header {
+    background-color: #c4c4c4;
+    width: 100%;
+    padding: 1rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+header h1 i {
+    font-size: 2.5rem;
+}
+
+body {
+    line-height: 1.2em;
+    overflow-wrap: break-word;
+    /* 讓所有文字在需要時換行 */
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    border-bottom: 2px solid #c4c4c4;
+    line-height: 1.2em;
+}
+
+h5 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 10px;
+    margin: 10px;
+    line-height: 1.2em;
+}
+
+section.content ul {
+    list-style-type: disc;
+    padding-left: 1.2em;
+    font-weight: bold;
+}
+
+ol {
+    /* 讓數字顯示出來 */
+    list-style: decimal;
+    /* 讓數字與列表項目之間有適當的間隔 */
+    padding-left: 1.2em;
+    /* 這裡的值可以根據您的設計調整 */
+}
+
+nav {
+    background-color: #312f2f;
+}
+
+nav ul {
+    display: flex;
+    padding-left: 1rem;
+    width: 100vw;
+    /* list-style: none; 此行若沒有用CLEAR程式的話就要加上*/
+}
+
+nav ul li {
+    padding: 0.5rem 0.75rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #c4c4c4;
+    font-size: 1.25rem;
+}
+
+nav ul li a i {
+    font-size: 1.5rem;
+}
+
+nav ul li a:hover {
+    background-color: #d9f2e7;
+    color: #4a7756;
+    font-size: 1.5rem;
+    border-left: 7px double #4a7756;
+    border-radius: 5px;
+}
+
+section.container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+section.content {
+    padding: 10px;
+    margin: 10px;
+}
+
+section.content div {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+section.container section.left {
+    padding: 1.5rem;
+    /* 以下是響應式語法 */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 500px;
+}
+
+section.container section.left #curve_chart {
+    /* vw vh 是抓比例 */
+    /* width: 66vw; 👈 刪除或註釋掉這行 */
+    width: 100%;
+    /* 👈 讓圖表寬度與父容器 (section.left) 一致 */
+    height: 45vh;
+}
+
+/* 正式規則用累加 以左右做一對照 */
+
+section.right {
+    padding: 1.5rem;
+    flex: 1 1 300px;
+}
+
+section.right h5 {
+    font-size: 1.25rem;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* footer {
+    clear: both;
+    background-color: #312f2f;
+    height: 60px;
+    color: #c4c4c4;
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 10px;
+} */
+
+section.right iframe {
+    width: 100%;
+    height: 300px;
+    border: 2px solid #c4c4c4;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.author {
+    width: 60vw;
+    padding-top: 50px;
+    display: flex;
+    position: relative;
+    justify-content: space-around;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.who {
+    height: 100px;
+    width: auto;
+}
+
+.pic{
+    width: 350px;
+}
+
+/* 響應式語法 */
+
+@media (max-width:768px) {
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    nav ul li {
+        width: 30vw;
+        padding: 0.25rem;
+    }
+
+    nav ul li a {
+        font-size: 1rem;
+    }
+
+    section.container section.left {
+        flex: 1 0 100%;
+        /* 💡 建議新增：在小螢幕時，讓 section.left 自身處理溢出 */
+        overflow: hidden;
+    }
+
+    section.right {
+        flex: 1 0 100%;
+    }
+
+    section.container section.left>* {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* 修正此處：讓圖表寬度填滿其父容器 section.left 的內部空間 */
+    section.container section.left #curve_chart {
+        /* width: 90vw; 👈 刪除或註釋掉這行 */
+        width: 100%;
+        /* 👈 使用 100% 確保圖表不會超出父容器的邊距 */
+        height: 50vh;
+    }
+}
