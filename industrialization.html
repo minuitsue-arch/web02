@@ -5,34 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- SEO描述 -->
-    <meta name="description" content="此網站展示台灣過去五十至七十年的經濟發展歷史，以及促成其發展的相關政策">
-    <title>首頁｜台灣經濟發展歷史</title>
-    <link rel="stylesheet" href="/style.css" type="text/css">
+    <meta name="description" content="台灣工業改革：從水稻肥料交換到出口加工區，輕工業與重工業的發展與轉型。">
+    <meta name="keywords" content="台灣工業, 工業改革, 出口加工區, 輕工業, 重工業, 經建計畫">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="工業改革｜台灣經濟發展歷史">
+    <meta property="og:description" content="回顧台灣如何通過進口替代與出口導向政策，從農業社會轉型為工業強國。">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="article">
+
+    <title>工業改革｜台灣經濟發展歷史</title>
+
+    <link rel="stylesheet" href="style.css" type="text/css">
     <!-- 縮圖 -->
-    <link rel="stylesheet" href="/twicon/twicon.css">
+    <link rel="stylesheet" href="./twicon/twicon.css">
     <!-- 字型 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@700&display=swap"
+        rel="stylesheet">
+
     <!-- 網站與書籤小圖示 -->
-    <link rel="shortcut icon" href="/images/taiwanIcon.png">
-    <link rel="bookmark" href="/images/taiwanIcon.png">
+    <link rel="shortcut icon" href="./images/taiwanIcon.png">
+    <link rel="bookmark" href="./images/taiwanIcon.png">
 </head>
 
 <body>
+    <header>
+        <h1><i class="twicon-main-island"></i> 台灣經濟發展歷史</h1>
+        <p>過去70年台灣經濟發展的歷史以及相關政策</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="twicon-main-island"></i> 返回首頁</a></li>
+            <li><a href="agriculture.html"><i class="twicon-l-wemo"></i> 農業改革</a></li>
+            <li><a href="industrialization.html"><i class="twicon-l-luxgen"></i> 工業改革</a></li>
+            <li><a href="economy.html"><i class="twicon-electric-pot"></i> 經濟起飛</a></li>
+            <li><a href="author.html"><i class="twicon-l-pixnet"></i> 關於作者</a></li>
+        </ul>
+    </nav>
+
     <main>
-        <header>
-            <h1><i class="twicon-main-island"></i> 台灣經濟發展歷史</h1>
-            <p>過去70年台灣經濟發展的歷史以及相關政策</p>
-        </header>
-        <nav>
-            <ul>
-                <li><a href="index.html"><i class="twicon-main-island"></i> 返回首頁</a></li>
-                <li><a href="agriculture.html"><i class="twicon-l-wemo"></i> 農業改革</a></li>
-                <li><a href="industralization.html"><i class="twicon-l-luxgen"></i> 工業改革</a></li>
-                <li><a href="economy.html"><i class="twicon-electric-pot"></i> 經濟起飛</a></li>
-                <li><a href="author.html"><i class="twicon-l-pixnet"></i> 關於作者</a></li>
-            </ul>
-        </nav>
         <section class="content">
             <h2>台灣輕工業與重工業</h2>
             <p>第一項政策是“水稻-肥料易貨計劃”。 這項政策是“用稻米交換肥料”。 農民不能自己購買任何肥料； 相反，政府控制了100％的肥料； 肥料的唯一來源是政府。 匯率為1.5千克肥料：1千克大米。</p>
@@ -49,12 +64,16 @@
                 另外，自1958年以來，由於台灣內部的需求太小，並且工廠的產量超出了需求，因此他們需要將產品銷售到海外。 另一方面，政府也鼓勵其他國家來台灣投資。
             </p>
             <p>
-                1960年9月，政府宣布了《鼓勵投資條例》，降低了出口關稅，並建立了出口加工區。 這個獨特的地區吸引了投資者前來建造工廠，然後將產品出口到世界各地，因此這次發展被稱為“面向出口”。 679/5000
+                1960年9月，政府宣布了《鼓勵投資條例》，降低了出口關稅，並建立了出口加工區。 這個獨特的地區吸引了投資者前來建造工廠，然後將產品出口到世界各地，因此這次發展被稱為“面向出口”。
                 出口加工區是目前的一項重要發展。 台灣政府在海港設立了一個特殊區域，並鼓勵投資者建立工廠，從而降低出口關稅，降低租金等。 高雄出口加工區是世界上第一個區域。 在該區域內生產的產品在出口前無需繳稅。</p>
             <p>
                 台灣出口加工區的巨大成功帶來了很多就業機會。 高雄今天成為台灣第二大城市。 高雄港也是台灣最大的港。
             </p>
-            <div class="pic"><img src="./Pictures/taiwanTextile.jpg" alt="台灣輕工業與重工業" width="100%"></div>
+
+            <div class="pic" style="margin: 2rem auto; text-align: center;">
+                <img src="./Pictures/taiwanTextile.jpg" alt="台灣輕工業與重工業"
+                    style="width: 100%; max-width: 800px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            </div>
         </section>
     </main>
 </body>

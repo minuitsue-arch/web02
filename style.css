@@ -1,364 +1,338 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
-   v2.0 | 20110126
-   License: none (public domain)
-*/
+/* Modern CSS Reset & Variables */
+:root {
+    --primary-color: #1a3c5e; /* Deep Ocean Blue */
+    --secondary-color: #395b7e; /* Muted Blue */
+    --accent-color: #d4af37; /* Elegant Gold */
+    --bg-color: #f4f6f8; /* Soft Gray Blue Background */
+    --text-color: #333333;
+    --text-light: #666666;
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+    --font-main: "Noto Sans TC", sans-serif;
+    --transition: all 0.3s ease;
+}
 
-html,
-body,
-div,
-span,
-applet,
-object,
-iframe,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-pre,
-a,
-abbr,
-acronym,
-address,
-big,
-cite,
-code,
-del,
-dfn,
-em,
-img,
-ins,
-kbd,
-q,
-s,
-samp,
-small,
-strike,
-strong,
-sub,
-sup,
-tt,
-var,
-b,
-u,
-i,
-center,
-dl,
-dt,
-dd,
-ol,
-ul,
-li,
-fieldset,
-form,
-label,
-legend,
-table,
-caption,
-tbody,
-tfoot,
-thead,
-tr,
-th,
-td,
-article,
-aside,
-canvas,
-details,
-embed,
-figure,
-figcaption,
-footer,
-header,
-hgroup,
-menu,
-nav,
-output,
-ruby,
-section,
-summary,
-time,
-mark,
-audio,
-video {
+/* Base Styles */
+* {
     margin: 0;
     padding: 0;
-    border: 0;
-    font-size: 100%;
-    font: inherit;
-    vertical-align: baseline;
-    /* 有清除格式的話就放這裡 全域設定 */
-    font-family: "Noto Sans TC", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
     box-sizing: border-box;
 }
 
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section {
-    display: block;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    line-height: 1;
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
 }
 
-ol,
-ul {
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul, ol {
     list-style: none;
 }
 
-blockquote,
-q {
-    quotes: none;
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--primary-color);
 }
 
-blockquote:before,
-blockquote:after,
-q:before,
-q:after {
-    content: '';
-    content: none;
-}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; border-bottom: 3px solid var(--accent-color); padding-bottom: 0.5rem; display: inline-block; margin-bottom: 1.5rem; }
+h5 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--secondary-color); }
+p { margin-bottom: 1rem; color: var(--text-light); }
 
-table {
-    border-collapse: collapse;
-    border-spacing: 0;
-}
-
-
-/* =======begin======== */
-
-/* 因為有ACR清除語法了 所以這一整段都不用了
-* {
-    padding: 0;
-    margin: 0;
-    font-family: "Noto Sans TC", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: <粗細自己填>;
-    font-style: normal;
-    box-sizing: border-box;
-} */
-
+/* Header & Navigation */
 header {
-    background-color: #c4c4c4;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 4rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    padding: 1rem;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 header h1 {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 10px;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
 header h1 i {
-    font-size: 2.5rem;
+    color: var(--accent-color);
+    font-size: 3rem;
 }
 
-body {
-    line-height: 1.2em;
-    overflow-wrap: break-word;
-    /* 讓所有文字在需要時換行 */
-}
-
-h2 {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    margin-top: 10px;
-    border-bottom: 2px solid #c4c4c4;
-    line-height: 1.2em;
-}
-
-h5 {
+header p {
+    color: rgba(255, 255, 255, 0.9);
     font-size: 1.2rem;
-    font-weight: bold;
-    padding: 10px;
-    margin: 10px;
-    line-height: 1.2em;
-}
-
-section.content ul {
-    list-style-type: disc;
-    padding-left: 1.2em;
-    font-weight: bold;
-}
-
-ol {
-    /* 讓數字顯示出來 */
-    list-style: decimal;
-    /* 讓數字與列表項目之間有適當的間隔 */
-    padding-left: 1.2em;
-    /* 這裡的值可以根據您的設計調整 */
+    letter-spacing: 1px;
+    font-weight: 300;
 }
 
 nav {
-    background-color: #312f2f;
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
 }
 
 nav ul {
     display: flex;
-    padding-left: 1rem;
-    width: 100vw;
-    /* list-style: none; 此行若沒有用CLEAR程式的話就要加上*/
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 nav ul li {
-    padding: 0.5rem 0.75rem;
+    margin: 0;
 }
 
 nav ul li a {
-    text-decoration: none;
-    color: #c4c4c4;
-    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    position: relative;
+    font-size: 1.1rem;
 }
 
 nav ul li a i {
-    font-size: 1.5rem;
+    margin-right: 0.8rem;
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    transition: var(--transition);
 }
 
-nav ul li a:hover {
-    background-color: #d9f2e7;
-    color: #4a7756;
-    font-size: 1.5rem;
-    border-left: 7px double #4a7756;
-    border-radius: 5px;
+nav ul li a:hover i {
+    transform: scale(1.1);
+}
+
+nav ul li a:hover,
+nav ul li a:active {
+    color: var(--primary-color);
+    background-color: rgba(212, 175, 55, 0.05);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background-color: var(--accent-color);
+    transition: var(--transition);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Layout */
+main {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 20px;
+    min-height: 80vh;
 }
 
 section.container {
     display: flex;
-    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: flex-start;
 }
 
+section.content,
+section.left,
+section.right {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+section.content:hover,
+section.left:hover,
+section.right:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-5px);
+}
+
+/* Specific Section Styles */
+section.left {
+    flex: 3;
+}
+
+section.right {
+    flex: 1.2;
+    background-color: #ffffff; /* Consistent white */
+    position: sticky;
+    top: 100px; /* Sticky sidebar if height allows */
+}
+
+/* Content Typography & Elements */
 section.content {
-    padding: 10px;
-    margin: 10px;
+    margin-bottom: 2rem;
 }
 
 section.content div {
-    padding-top: 10px;
-    padding-bottom: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 2rem;
 }
 
-section.container section.left {
-    padding: 1.5rem;
-    /* 以下是響應式語法 */
-    flex-grow: 1;
-    flex-shrink: 1;
-    flex-basis: 500px;
+section.content ul, 
+section.content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
 }
 
-section.container section.left #curve_chart {
-    /* vw vh 是抓比例 */
-    /* width: 66vw; 👈 刪除或註釋掉這行 */
+section.content ul li {
+    list-style-type: disc;
+    margin-bottom: 0.8rem;
+    padding-left: 0.5rem;
+}
+
+section.content ol li {
+    list-style-type: decimal;
+    margin-bottom: 0.8rem;
+    padding-left: 0.5rem;
+    font-weight: 500;
+}
+
+/* Chart & Maps */
+#curve_chart {
     width: 100%;
-    /* 👈 讓圖表寬度與父容器 (section.left) 一致 */
-    height: 45vh;
+    min-height: 450px;
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 
-/* 正式規則用累加 以左右做一對照 */
-
-section.right {
-    padding: 1.5rem;
-    flex: 1 1 300px;
-}
-
-section.right h5 {
-    font-size: 1.25rem;
-    text-align: center;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-/* footer {
-    clear: both;
-    background-color: #312f2f;
-    height: 60px;
-    color: #c4c4c4;
-    font-size: 0.75rem;
-    text-align: center;
-    padding: 10px;
-} */
-
-section.right iframe {
+iframe {
     width: 100%;
-    height: 300px;
-    border: 2px solid #c4c4c4;
-    margin: 10px;
-    border-radius: 10px;
+    aspect-ratio: 4/3;
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
 }
 
+/* Author Page specific */
 .author {
-    width: 60vw;
-    padding-top: 50px;
     display: flex;
-    position: relative;
-    justify-content: space-around;
-    align-content: center;
+    justify-content: center;
+    gap: 3rem;
     flex-wrap: wrap;
+    margin-top: 3rem;
+    align-items: center;
 }
 
 .who {
-    height: 100px;
-    width: auto;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    padding: 2rem;
+    background: var(--bg-color);
+    border-radius: var(--radius);
+    border-left: 5px solid var(--accent-color);
+    max-width: 600px;
 }
 
-.pic{
-    width: 350px;
+.pic {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 50%;
+    box-shadow: var(--shadow-lg);
+    border: 8px solid var(--white);
+    object-fit: cover;
+    transition: var(--transition);
 }
 
-/* 響應式語法 */
+.pic:hover {
+    transform: rotate(5deg) scale(1.05);
+}
 
-@media (max-width:768px) {
-
-    nav ul {
-        flex-wrap: wrap;
+/* Responsive Design */
+@media (max-width: 900px) {
+    section.container {
+        flex-direction: column;
+    }
+    
+    section.left, section.right {
+        width: 100%;
+        position: static; /* Disable sticky on mobile */
     }
 
-    nav ul li {
-        width: 30vw;
-        padding: 0.25rem;
+    #curve_chart {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    header { padding: 3rem 1rem; }
+    h1 { font-size: 1.8rem; flex-direction: column; }
+    header h1 i { margin-bottom: 0.5rem; }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     nav ul li a {
-        font-size: 1rem;
+        padding: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+        justify-content: flex-start;
+    }
+    
+    nav ul li a i {
+        min-width: 30px;
     }
 
-    section.container section.left {
-        flex: 1 0 100%;
-        /* 💡 建議新增：在小螢幕時，讓 section.left 自身處理溢出 */
-        overflow: hidden;
+    nav ul li a::after {
+        display: none;
+    }
+    
+    nav ul li a:hover {
+        background-color: #fafafa;
+        padding-left: 1.5rem; /* Slide effect */
     }
 
-    section.right {
-        flex: 1 0 100%;
-    }
-
-    section.container section.left>* {
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    /* 修正此處：讓圖表寬度填滿其父容器 section.left 的內部空間 */
-    section.container section.left #curve_chart {
-        /* width: 90vw; 👈 刪除或註釋掉這行 */
-        width: 100%;
-        /* 👈 使用 100% 確保圖表不會超出父容器的邊距 */
-        height: 50vh;
+    section.left, section.right, section.content {
+        padding: 1.5rem;
     }
 }
